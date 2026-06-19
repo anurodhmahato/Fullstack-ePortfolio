@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JavaScript · Anurodh ePortfolio</title>
+  <!-- Google Font (clean sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 (free icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- separate CSS for javascript page -->
+  <link rel="stylesheet" href="javascript.css">
+  <!-- (fallback style in case css not loaded) -->
+  <style>
+    /* ---------- javascript.css ---------- */
+/* based on the style from index.html – same header/footer, colors, and refined for JS page */
+
+/* ----- reset & base (inherit from index) ----- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #faf9fc;
+  color: #1e1a2b;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- header (exact match to index) ---------- */
+.header {
+  background: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+  padding: 1rem 2rem;
+  border-bottom: 1px solid #edeaf1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo-area {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.logo-icon {
+  background: #6c4cff;
+  color: white;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  font-weight: 600;
+  box-shadow: 0 4px 8px rgba(108, 76, 255, 0.2);
+}
+
+.logo-text {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+  color: #1e1a2b;
+}
+.logo-text span {
+  color: #6c4cff;
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.2rem;
+  list-style: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.nav-links li a {
+  text-decoration: none;
+  color: #2e2a3b;
+  padding: 0.4rem 0.1rem;
+  border-bottom: 2px solid transparent;
+  transition: 0.15s;
+  display: inline-block;
+}
+
+.nav-links li a:hover {
+  border-bottom-color: #6c4cff;
+  color: #1e1a2b;
+}
+
+.nav-links li a i {
+  margin-right: 4px;
+  font-size: 0.8rem;
+  opacity: 0.7;
+}
+
+/* active state for current page */
+.nav-links li a.active {
+  border-bottom-color: #6c4cff;
+  color: #1e1a2b;
+  font-weight: 600;
+}
+
+/* ---------- footer (exact match) ---------- */
+.footer {
+  background: #ffffff;
+  border-top: 1px solid #edeaf1;
+  padding: 1.2rem 2rem;
+  text-align: center;
+  font-size: 0.95rem;
+  color: #4b465a;
+  margin-top: 1.5rem;
+  letter-spacing: 0.2px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+.footer i {
+  color: #6c4cff;
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+.footer span {
+  font-weight: 500;
+  color: #1e1a2b;
+}
+
+/* ---------- main section (adapted from index) ---------- */
+.main-section {
+  flex: 1;
+  max-width: 1100px;
+  margin: 2.5rem auto 2rem;
+  padding: 0 2rem;
+  width: 100%;
+}
+
+.page-container {
+  background: #ffffff;
+  border-radius: 32px;
+  padding: 2.5rem 3rem;
+  box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.08);
+  border: 1px solid #f0ecf5;
+}
+
+/* ----- intro block ----- */
+.intro-block {
+  margin-bottom: 2.5rem;
+}
+.intro-block h1 {
+  font-size: 2.4rem;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+  color: #1e1a2b;
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+}
+.intro-block h1 i {
+  color: #f7df1e;
+  background: #1e1a2b;
+  padding: 6px 10px;
+  border-radius: 10px;
+  font-size: 1.8rem;
+  margin-right: 14px;
+}
+.intro-block .lead {
+  font-size: 1.15rem;
+  line-height: 1.6;
+  color: #3e3a4b;
+  max-width: 780px;
+  border-left: 4px solid #6c4cff;
+  padding-left: 1.2rem;
+  margin-top: 0.5rem;
+}
+
+/* ----- concept grid (cards) ----- */
+.concept-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.8rem;
+  margin: 2.5rem 0 3rem;
+}
+
+.concept-card {
+  background: #f8f6fd;
+  border-radius: 20px;
+  padding: 1.5rem 1.2rem;
+  border: 1px solid #edeaf1;
+  transition: 0.2s;
+}
+.concept-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(108, 76, 255, 0.06);
+  border-color: #d5ccf0;
+}
+.concept-card h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #1e1a2b;
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.concept-card h3 i {
+  color: #6c4cff;
+  font-size: 1rem;
+  width: 24px;
+  text-align: center;
+}
+.concept-card pre {
+  background: #1e1a2b;
+  color: #e6e0f0;
+  padding: 0.8rem 1rem;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  overflow-x: auto;
+  margin: 0.6rem 0 0.4rem;
+  font-family: 'Inter', monospace;
+  border-left: 3px solid #6c4cff;
+}
+.concept-card pre code {
+  color: #f0ecf7;
+  line-height: 1.5;
+}
+.concept-card p {
+  font-size: 0.92rem;
+  color: #3e3a4b;
+  margin-top: 0.3rem;
+}
+
+/* ----- working example section ----- */
+.example-section {
+  margin: 2.5rem 0 2rem;
+  background: #faf9fc;
+  border-radius: 24px;
+  padding: 2rem 2rem 1.8rem;
+  border: 1px solid #edeaf1;
+}
+.example-section h2 {
+  font-size: 1.7rem;
+  font-weight: 600;
+  color: #1e1a2b;
+  margin-bottom: 0.3rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.example-section h2 i {
+  color: #6c4cff;
+}
+.example-desc {
+  font-size: 1rem;
+  color: #4b465a;
+  margin-bottom: 1.8rem;
+  padding-left: 2.2rem;
+}
+
+/* form container */
+.form-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.5rem;
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 1.8rem 2rem;
+  border: 1px solid #edeaf1;
+}
+
+.form-container form {
+  flex: 2;
+  min-width: 260px;
+}
+
+.form-group {
+  margin-bottom: 1.4rem;
+}
+.form-group label {
+  display: block;
+  font-weight: 500;
+  font-size: 0.95rem;
+  color: #1e1a2b;
+  margin-bottom: 4px;
+}
+.form-group label i {
+  color: #6c4cff;
+  width: 20px;
+  margin-right: 4px;
+}
+.form-group input {
+  width: 100%;
+  padding: 0.7rem 1rem;
+  border: 1.5px solid #e0dae8;
+  border-radius: 14px;
+  font-size: 0.95rem;
+  background: #fcfafd;
+  transition: 0.15s;
+  font-family: 'Inter', sans-serif;
+}
+.form-group input:focus {
+  outline: none;
+  border-color: #6c4cff;
+  box-shadow: 0 0 0 4px rgba(108, 76, 255, 0.08);
+}
+.form-group .error-message {
+  font-size: 0.8rem;
+  color: #d9534f;
+  min-height: 1.2rem;
+  margin-top: 3px;
+  font-weight: 500;
+}
+
+/* submit button */
+#submitBtn {
+  background: #6c4cff;
+  color: white;
+  border: none;
+  padding: 0.8rem 2rem;
+  border-radius: 40px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.15s;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 12px rgba(108, 76, 255, 0.25);
+  margin-top: 0.3rem;
+}
+#submitBtn:hover {
+  background: #5a3ee0;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(108, 76, 255, 0.3);
+}
+#submitBtn i {
+  font-size: 0.9rem;
+}
+
+/* output area */
+.output-area {
+  flex: 1;
+  min-width: 200px;
+  background: #f8f6fd;
+  border-radius: 18px;
+  padding: 1.2rem 1.5rem;
+  border: 1px dashed #d5ccf0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #3e3a4b;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+.output-area .success-output {
+  color: #1e3a2a;
+  background: #e8f5e9;
+  padding: 0.8rem 1.2rem;
+  border-radius: 16px;
+  border-left: 4px solid #2e7d32;
+  width: 100%;
+}
+.output-area .error-output {
+  color: #7a2e2e;
+  background: #ffebee;
+  padding: 0.8rem 1.2rem;
+  border-radius: 16px;
+  border-left: 4px solid #b71c1c;
+  width: 100%;
+}
+.output-area i {
+  margin-right: 6px;
+}
+
+/* demo explanation */
+.demo-explanation {
+  margin-top: 2.2rem;
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 1.8rem 2rem;
+  border: 1px solid #edeaf1;
+}
+.demo-explanation h4 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #1e1a2b;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 0.8rem;
+}
+.demo-explanation h4 i {
+  color: #f7b731;
+}
+.demo-explanation ul {
+  list-style: none;
+  padding-left: 0.5rem;
+}
+.demo-explanation ul li {
+  padding: 0.3rem 0;
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  font-size: 0.98rem;
+  color: #2e2a3b;
+}
+.demo-explanation ul li::before {
+  content: "▹";
+  color: #6c4cff;
+  font-weight: 600;
+}
+.demo-explanation .highlight {
+  margin-top: 1rem;
+  background: #f0ecf7;
+  padding: 1rem 1.5rem;
+  border-radius: 16px;
+  border-left: 4px solid #6c4cff;
+  font-weight: 500;
+  color: #1e1a2b;
+}
+
+/* code snippet block */
+.code-snippet-block {
+  margin-top: 2.5rem;
+  background: #1e1a2b;
+  border-radius: 20px;
+  padding: 1.8rem 2rem;
+  border: 1px solid #3a3450;
+}
+.code-snippet-block h4 {
+  color: #e6e0f0;
+  font-size: 1rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 0.8rem;
+}
+.code-snippet-block h4 i {
+  color: #f7df1e;
+}
+.code-snippet-block pre {
+  color: #e6e0f0;
+  font-family: 'Inter', monospace;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  overflow-x: auto;
+  padding: 0.4rem 0;
+  margin: 0;
+}
+.code-snippet-block pre code {
+  color: #c8c0e0;
+}
+
+/* ---------- responsive (same breakpoints as index) ---------- */
+@media (max-width: 700px) {
+  .header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.8rem;
+    padding: 1rem 1.5rem;
+  }
+  .logo-area {
+    justify-content: center;
+  }
+  .nav-links {
+    justify-content: center;
+    gap: 0.3rem 1rem;
+    font-size: 0.9rem;
+  }
+  .page-container {
+    padding: 1.8rem 1.2rem;
+  }
+  .intro-block h1 {
+    font-size: 2rem;
+  }
+  .concept-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  .form-container {
+    flex-direction: column;
+    padding: 1.2rem;
+  }
+  .output-area {
+    min-height: 80px;
+  }
+}
+
+@media (max-width: 480px) {
+  .header {
+    padding: 0.8rem 1rem;
+  }
+  .nav-links {
+    gap: 0.2rem 0.8rem;
+    font-size: 0.82rem;
+    flex-wrap: wrap;
+  }
+  .page-container {
+    padding: 1.2rem 0.8rem;
+    border-radius: 24px;
+  }
+  .intro-block h1 {
+    font-size: 1.6rem;
+    flex-wrap: wrap;
+  }
+  .intro-block h1 i {
+    font-size: 1.4rem;
+    padding: 4px 8px;
+  }
+  .concept-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  .example-section {
+    padding: 1.2rem 0.8rem;
+  }
+  .form-container {
+    padding: 1rem;
+  }
+  .demo-explanation {
+    padding: 1.2rem;
+  }
+  .code-snippet-block {
+    padding: 1.2rem;
+  }
+  .footer {
+    flex-wrap: wrap;
+    font-size: 0.8rem;
+    padding: 1rem;
+  }
+}
+  </style>
+</head>
+<body>
+
+<!-- ===== HEADER (exactly same as index.html) ===== -->
+<header class="header">
+  <div class="logo-area">
+    <div class="logo-icon"><i class="fas fa-code"></i></div>
+    <div class="logo-text">Anurodh<span>.</span></div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+    <li><a href="fullstack.html"><i class="fas fa-layer-group"></i> Fullstack</a></li>
+    <li><a href="html.html"><i class="fab fa-html5"></i> HTML</a></li>
+    <li><a href="css.html"><i class="fab fa-css3-alt"></i> CSS</a></li>
+    <li><a href="javascript.html" class="active"><i class="fab fa-js"></i> JavaScript</a></li>
+    <li><a href="bootstrap.html"><i class="fab fa-bootstrap"></i> Bootstrap</a></li>
+  </ul>
+</header>
+
+<!-- ===== MAIN CONTENT ===== -->
+<main class="main-section">
+  <div class="page-container">
+
+    <!-- intro block -->
+    <section class="intro-block">
+      <h1><i class="fab fa-js" style="color:#f7df1e; margin-right: 10px;"></i> JavaScript</h1>
+      <p class="lead">JavaScript is a programming language used to add interactivity and dynamic behavior to websites. It runs in the browser and enables responsive user experiences.</p>
+    </section>
+
+    <!-- grid: concepts & examples -->
+    <div class="concept-grid">
+
+      <!-- card: variables -->
+      <div class="concept-card">
+        <h3><i class="fas fa-code"></i> Variables</h3>
+        <pre><code>let name = "Anurodh";</code></pre>
+        <p>Declare variables with <strong>let</strong>, <strong>const</strong>, or <strong>var</strong>.</p>
+      </div>
+
+      <!-- card: functions -->
+      <div class="concept-card">
+        <h3><i class="fas fa-cogs"></i> Functions</h3>
+        <pre><code>function greet() {<br>  alert("Hello");<br>}</code></pre>
+        <p>Reusable blocks of code that perform a specific task.</p>
+      </div>
+
+      <!-- card: events -->
+      <div class="concept-card">
+        <h3><i class="fas fa-bolt"></i> Events</h3>
+        <pre><code>button.addEventListener("click", greet);</code></pre>
+        <p>React to user actions like clicks, keypress, or mouse moves.</p>
+      </div>
+
+      <!-- card: conditionals -->
+      <div class="concept-card">
+        <h3><i class="fas fa-code-branch"></i> Conditional Statements</h3>
+        <pre><code>if (age >= 18) {<br>  console.log("Adult");<br>}</code></pre>
+        <p>Execute code based on true/false conditions.</p>
+      </div>
+
+      <!-- card: loops -->
+      <div class="concept-card">
+        <h3><i class="fas fa-sync-alt"></i> Loops</h3>
+        <pre><code>for (let i=1; i<=5; i++) {<br>  console.log(i);<br>}</code></pre>
+        <p>Repeat code efficiently with <strong>for</strong>, <strong>while</strong>, or <strong>do...while</strong>.</p>
+      </div>
+
+      <!-- card: DOM manipulation -->
+      <div class="concept-card">
+        <h3><i class="fas fa-tree"></i> DOM Manipulation</h3>
+        <pre><code>document.getElementById("demo")<br>  .innerHTML = "Hello";</code></pre>
+        <p>Change HTML content, styles, or attributes dynamically.</p>
+      </div>
+    </div>
+
+    <!-- ===== WORKING EXAMPLE: registration form ===== -->
+    <section class="example-section">
+      <h2><i class="fas fa-clipboard-list"></i> Working Example · Registration Form</h2>
+      <p class="example-desc">This form uses JavaScript for input validation, error messages, and dynamic output.</p>
+
+      <div class="form-container">
+        <form id="registerForm" novalidate>
+          <div class="form-group">
+            <label for="regName"><i class="fas fa-user"></i> Full Name *</label>
+            <input type="text" id="regName" placeholder="Anurodh Sharma" required>
+            <div class="error-message" id="nameError"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="regEmail"><i class="fas fa-envelope"></i> Email *</label>
+            <input type="email" id="regEmail" placeholder="anurodh@example.com" required>
+            <div class="error-message" id="emailError"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="regAge"><i class="fas fa-calendar-alt"></i> Age (≥18) *</label>
+            <input type="number" id="regAge" placeholder="25" min="18" required>
+            <div class="error-message" id="ageError"></div>
+          </div>
+
+          <button type="submit" id="submitBtn"><i class="fas fa-paper-plane"></i> Register</button>
+        </form>
+
+        <div class="output-area" id="outputArea">
+          <p><i class="fas fa-info-circle"></i> Submitted data will appear here.</p>
+        </div>
+      </div>
+
+      <!-- what it demonstrates -->
+      <div class="demo-explanation">
+        <h4><i class="fas fa-lightbulb"></i> What It Demonstrates</h4>
+        <ul>
+          <li><strong>Form validation:</strong> checks that name, email, and age are filled correctly.</li>
+          <li><strong>Error messages:</strong> displayed dynamically next to each field.</li>
+          <li><strong>Dynamic output:</strong> after successful validation, a personalized welcome message appears.</li>
+          <li><strong>Event handling:</strong> <code>submit</code> event prevents default and triggers validation.</li>
+          <li><strong>DOM manipulation:</strong> updates the output area with user data.</li>
+        </ul>
+        <p class="highlight">JavaScript adds interactivity by responding to user input, validating data in real-time, and updating the page without reloading.</p>
+      </div>
+    </section>
+
+    <!-- extra note: form validation example snippet -->
+    <div class="code-snippet-block">
+      <h4><i class="fas fa-terminal"></i> Form Validation Example (code)</h4>
+      <pre><code>function validateForm() {<br>  let name = document.getElementById("name").value;<br>  if (name == "") {<br>    alert("Name required");<br>    return false;<br>  }<br>}</code></pre>
+    </div>
+
+  </div>
+</main>
+
+<!-- ===== FOOTER (exactly same as index.html) ===== -->
+<footer class="footer">
+  <i class="fas fa-code"></i>
+  <span>Anurodh</span> · Full Stack ePortfolio 
+  <i class="fas fa-circle" style="font-size: 0.3rem; opacity:0.4; margin:0 4px;"></i>
+  CET138
+</footer>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+  (function() {
+    console.log('👋 JavaScript page · Anurodh');
+
+    // registration form logic
+    const form = document.getElementById('registerForm');
+    const nameInput = document.getElementById('regName');
+    const emailInput = document.getElementById('regEmail');
+    const ageInput = document.getElementById('regAge');
+    const nameError = document.getElementById('nameError');
+    const emailError = document.getElementById('emailError');
+    const ageError = document.getElementById('ageError');
+    const outputArea = document.getElementById('outputArea');
+
+    // helper: clear all errors
+    function clearErrors() {
+      nameError.textContent = '';
+      emailError.textContent = '';
+      ageError.textContent = '';
+      nameInput.style.borderColor = '';
+      emailInput.style.borderColor = '';
+      ageInput.style.borderColor = '';
+    }
+
+    // validation function
+    function validateForm(e) {
+      e.preventDefault(); // prevent actual submit
+      clearErrors();
+
+      let isValid = true;
+      const name = nameInput.value.trim();
+      const email = emailInput.value.trim();
+      const age = ageInput.value.trim();
+
+      // name validation
+      if (name === '') {
+        nameError.textContent = 'Name is required.';
+        nameInput.style.borderColor = '#d9534f';
+        isValid = false;
+      } else if (name.length < 2) {
+        nameError.textContent = 'Name must be at least 2 characters.';
+        nameInput.style.borderColor = '#d9534f';
+        isValid = false;
+      }
+
+      // email validation (simple)
+      if (email === '') {
+        emailError.textContent = 'Email is required.';
+        emailInput.style.borderColor = '#d9534f';
+        isValid = false;
+      } else if (!email.includes('@') || !email.includes('.')) {
+        emailError.textContent = 'Please enter a valid email address.';
+        emailInput.style.borderColor = '#d9534f';
+        isValid = false;
+      }
+
+      // age validation
+      if (age === '') {
+        ageError.textContent = 'Age is required.';
+        ageInput.style.borderColor = '#d9534f';
+        isValid = false;
+      } else {
+        const ageNum = Number(age);
+        if (isNaN(ageNum) || ageNum < 18) {
+          ageError.textContent = 'You must be at least 18 years old.';
+          ageInput.style.borderColor = '#d9534f';
+          isValid = false;
+        }
+      }
+
+      // if valid, show dynamic output
+      if (isValid) {
+        const ageNum = Number(age);
+        const message = `✅ Welcome, ${name}! (${ageNum} yrs) – registration successful. We've sent a confirmation to ${email}.`;
+        outputArea.innerHTML = `<div class="success-output"><i class="fas fa-check-circle" style="color:#2e7d32;"></i> ${message}</div>`;
+        // optionally reset form fields
+        // form.reset();
+      } else {
+        // show a general hint in output
+        outputArea.innerHTML = `<div class="error-output"><i class="fas fa-exclamation-triangle" style="color:#b71c1c;"></i> Please fix the errors above.</div>`;
+      }
+    }
+
+    // attach event listener
+    form.addEventListener('submit', validateForm);
+
+    // also validate on blur for better UX (optional)
+    [nameInput, emailInput, ageInput].forEach(input => {
+      input.addEventListener('blur', function() {
+        // just clear field-specific error on blur (optional)
+        // we keep it simple – full validation on submit
+      });
+    });
+
+  })();
+</script>
+</body>
+</html>

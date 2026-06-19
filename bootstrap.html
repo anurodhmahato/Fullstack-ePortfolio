@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anurodh · Bootstrap eportfolio</title>
+  <!-- Google Font (clean sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 (free icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Bootstrap 5 CSS (for demonstration & grid) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- custom styles -->
+  <link rel="stylesheet" href="bootstrap.css">
+  <style>
+    /* ---------- bootstrap.css ---------- */
+/* Custom styles for the Bootstrap page, keeping the same header/footer as index.html */
+
+/* ensure base styles from index are preserved (body, header, footer, etc) */
+/* we already import Inter + FontAwesome + Bootstrap in the HTML */
+
+/* ---------- header & footer (same as index) ---------- */
+body {
+  background: #faf9fc;
+  color: #1e1a2b;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  background: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+  padding: 1rem 2rem;
+  border-bottom: 1px solid #edeaf1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo-area {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.logo-icon {
+  background: #6c4cff;
+  color: white;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  font-weight: 600;
+  box-shadow: 0 4px 8px rgba(108, 76, 255, 0.2);
+}
+
+.logo-text {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+  color: #1e1a2b;
+}
+.logo-text span {
+  color: #6c4cff;
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.2rem;
+  list-style: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links li a {
+  text-decoration: none;
+  color: #2e2a3b;
+  padding: 0.4rem 0.1rem;
+  border-bottom: 2px solid transparent;
+  transition: 0.15s;
+  display: inline-block;
+}
+
+.nav-links li a:hover {
+  border-bottom-color: #6c4cff;
+  color: #1e1a2b;
+}
+
+.nav-links li a i {
+  margin-right: 4px;
+  font-size: 0.8rem;
+  opacity: 0.7;
+}
+
+/* ---------- main section ---------- */
+.main-section {
+  flex: 1;
+  max-width: 1100px;
+  margin: 3rem auto 2rem;
+  padding: 0 2rem;
+  width: 100%;
+}
+
+.hero-card {
+  background: #ffffff;
+  border-radius: 32px;
+  padding: 3rem 3.5rem;
+  box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.08);
+  border: 1px solid #f0ecf5;
+  transition: 0.2s;
+  margin-bottom: 2rem;
+}
+
+.greeting {
+  font-size: 2.8rem;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+  line-height: 1.2;
+  color: #1e1a2b;
+  margin-bottom: 0.75rem;
+}
+
+.greeting i {
+  color: #6c4cff;
+  font-size: 2.6rem;
+  margin-right: 8px;
+}
+
+.greeting span {
+  background: linear-gradient(145deg, #6c4cff, #a27aff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.subhead {
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: #3e3a4b;
+  margin-bottom: 1.8rem;
+  border-left: 4px solid #6c4cff;
+  padding-left: 1rem;
+}
+
+.description {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: #2e2a3b;
+  max-width: 780px;
+  background: #f8f6fd;
+  padding: 1.5rem 2rem;
+  border-radius: 20px;
+  margin-top: 0.5rem;
+}
+
+.description i {
+  color: #6c4cff;
+  margin-right: 6px;
+}
+
+/* ---------- footer ---------- */
+.footer {
+  background: #ffffff;
+  border-top: 1px solid #edeaf1;
+  padding: 1.2rem 2rem;
+  text-align: center;
+  font-size: 0.95rem;
+  color: #4b465a;
+  margin-top: 1.5rem;
+  letter-spacing: 0.2px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+.footer i {
+  color: #6c4cff;
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+.footer span {
+  font-weight: 500;
+  color: #1e1a2b;
+}
+
+/* ---------- extra tweaks for Bootstrap page ---------- */
+/* cards inside main row */
+.card {
+  border-radius: 20px;
+  background: #ffffff;
+  border: 1px solid #f0ecf5;
+  transition: 0.15s;
+}
+.card:hover {
+  box-shadow: 0 8px 20px -8px rgba(0,0,0,0.06);
+}
+.card-title {
+  font-weight: 600;
+  color: #1e1a2b;
+}
+.card-title i {
+  margin-right: 6px;
+}
+
+/* code blocks */
+pre {
+  background: #f1eef7;
+  padding: 0.6rem 1rem;
+  border-radius: 12px;
+  color: #2e2a3b;
+  font-size: 0.8rem;
+  border-left: 3px solid #6c4cff;
+}
+
+/* responsive tweaks for hero card + header */
+@media (max-width: 700px) {
+  .header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.8rem;
+    padding: 1rem 1.5rem;
+  }
+  .logo-area {
+    justify-content: center;
+  }
+  .nav-links {
+    justify-content: center;
+    gap: 0.3rem 1rem;
+    font-size: 0.9rem;
+  }
+  .hero-card {
+    padding: 2rem 1.5rem;
+  }
+  .greeting {
+    font-size: 2.2rem;
+  }
+  .subhead {
+    font-size: 1.1rem;
+  }
+  .description {
+    padding: 1.2rem 1.2rem;
+    font-size: 0.98rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .greeting {
+    font-size: 1.8rem;
+  }
+  .greeting i {
+    font-size: 2rem;
+  }
+  .nav-links {
+    gap: 0.2rem 0.8rem;
+    font-size: 0.82rem;
+    flex-wrap: wrap;
+  }
+  .hero-card {
+    padding: 1.5rem 1rem;
+  }
+  .description {
+    padding: 1rem;
+  }
+}
+
+/* ---------- subtle overrides for Bootstrap demo ---------- */
+/* keep navbar dark bg consistent */
+.navbar-dark.bg-dark {
+  background-color: #1e1a2b !important;
+}
+/* badges in responsive section */
+.badge.bg-primary, .badge.bg-info, .badge.bg-success {
+  font-weight: 500;
+}
+/* small code-like text */
+code {
+  background: #f1eef7;
+  padding: 0.1rem 0.4rem;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  color: #6c4cff;
+}
+  </style>
+</head>
+<body>
+
+  <!-- ===== HEADER (exactly same as index.html) ===== -->
+  <header class="header">
+    <div class="logo-area">
+      <div class="logo-icon"><i class="fas fa-code"></i></div>
+      <div class="logo-text">Anurodh<span>.</span></div>
+    </div>
+
+    <ul class="nav-links">
+      <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+      <li><a href="fullstack.html"><i class="fas fa-layer-group"></i> Fullstack</a></li>
+      <li><a href="html.css"><i class="fab fa-html5"></i> HTML</a></li>
+      <li><a href="css.html"><i class="fab fa-css3-alt"></i> CSS</a></li>
+      <li><a href="javascript.html"><i class="fab fa-js"></i> JavaScript</a></li>
+      <li><a href="bootstrap.html"><i class="fab fa-bootstrap"></i> Bootstrap</a></li>
+    </ul>
+  </header>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main class="main-section">
+
+    <!-- Introduction card -->
+    <div class="hero-card">
+      <div class="greeting">
+        <i class="fab fa-bootstrap"></i> Bootstrap <span>Framework</span>
+      </div>
+      <div class="subhead">
+        <i class="fas fa-arrow-right" style="color:#6c4cff; margin-right: 6px;"></i> 
+        Pre‑built components · responsive grid · mobile‑first
+      </div>
+
+      <div class="description" style="margin-bottom: 1.5rem;">
+        <i class="fas fa-quote-left" style="opacity:0.5;"></i> 
+        <strong>Bootstrap</strong> is a front‑end framework that provides pre‑built CSS and 
+        JavaScript components for responsive web design. It speeds up development and 
+        ensures consistency across devices.
+        <i class="fas fa-quote-right" style="opacity:0.5;"></i>
+      </div>
+    </div>
+
+    <!-- Why Bootstrap + Grid + Components -->
+    <div class="row g-4 mt-2">
+
+      <!-- Why Bootstrap -->
+      <div class="col-lg-6">
+        <div class="card h-100 shadow-sm border-0">
+          <div class="card-body">
+            <h5 class="card-title"><i class="fas fa-star" style="color:#6c4cff;"></i> Why Bootstrap?</h5>
+            <h6 class="card-subtitle mb-3 text-muted">Advantages</h6>
+            <ul class="list-unstyled">
+              <li><i class="fas fa-check-circle text-success me-2"></i> Responsive design</li>
+              <li><i class="fas fa-check-circle text-success me-2"></i> Faster development</li>
+              <li><i class="fas fa-check-circle text-success me-2"></i> Pre‑built components</li>
+              <li><i class="fas fa-check-circle text-success me-2"></i> Mobile‑first approach</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bootstrap Grid System -->
+      <div class="col-lg-6">
+        <div class="card h-100 shadow-sm border-0">
+          <div class="card-body">
+            <h5 class="card-title"><i class="fas fa-th" style="color:#6c4cff;"></i> Grid System</h5>
+            <p class="card-text"><code>.row</code> + <code>.col-md-*</code> for responsive columns</p>
+            <div class="bg-light p-2 rounded-3 mb-2">
+              <pre style="margin:0; font-size:0.8rem;">&lt;div class="row"&gt;
+  &lt;div class="col-md-6"&gt;Column 1&lt;/div&gt;
+  &lt;div class="col-md-6"&gt;Column 2&lt;/div&gt;
+&lt;/div&gt;</pre>
+            </div>
+            <!-- live mini grid demo -->
+            <div class="row g-1 mt-2">
+              <div class="col-6 col-md-6"><div class="p-2 bg-primary bg-opacity-10 border rounded text-center">Col 1</div></div>
+              <div class="col-6 col-md-6"><div class="p-2 bg-secondary bg-opacity-10 border rounded text-center">Col 2</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bootstrap Components -->
+      <div class="col-12">
+        <div class="card shadow-sm border-0">
+          <div class="card-body">
+            <h5 class="card-title"><i class="fas fa-cubes" style="color:#6c4cff;"></i> Bootstrap Components</h5>
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-3 mt-1">
+
+              <!-- Navbar -->
+              <div class="col">
+                <div class="border rounded p-3 h-100 bg-light">
+                  <h6><i class="fas fa-bars me-1"></i> Navbar</h6>
+                  <nav class="navbar navbar-dark bg-dark rounded-3 p-2">
+                    <span class="navbar-brand mb-0 h6" style="font-size:0.9rem;">Brand</span>
+                  </nav>
+                </div>
+              </div>
+
+              <!-- Buttons -->
+              <div class="col">
+                <div class="border rounded p-3 h-100 bg-light">
+                  <h6><i class="fas fa-hand-pointer me-1"></i> Buttons</h6>
+                  <button class="btn btn-primary btn-sm">Submit</button>
+                  <button class="btn btn-outline-secondary btn-sm">Cancel</button>
+                </div>
+              </div>
+
+              <!-- Cards -->
+              <div class="col">
+                <div class="border rounded p-3 h-100 bg-light">
+                  <h6><i class="fas fa-id-card me-1"></i> Cards</h6>
+                  <div class="card p-2 bg-white shadow-sm" style="max-width:160px;">
+                    <div class="card-body p-2">
+                      <p class="card-text small">Simple card</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Forms -->
+              <div class="col">
+                <div class="border rounded p-3 h-100 bg-light">
+                  <h6><i class="fas fa-edit me-1"></i> Forms</h6>
+                  <input class="form-control form-control-sm" type="text" placeholder="Input" style="font-size:0.8rem;">
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Responsive Design + screenshots (placeholder) -->
+      <div class="col-12">
+        <div class="card shadow-sm border-0">
+          <div class="card-body">
+            <h5 class="card-title"><i class="fas fa-mobile-alt" style="color:#6c4cff;"></i> Responsive Design</h5>
+            <p class="card-text">Bootstrap adapts to all screen sizes. Below are mock‑ups of Desktop, Tablet, and Mobile views.</p>
+            <div class="row g-3 text-center">
+              <div class="col-md-4">
+                <div class="border rounded p-3 bg-light">
+                  <i class="fas fa-desktop fa-2x mb-2" style="color:#6c4cff;"></i>
+                  <div class="fw-semibold">Desktop</div>
+                  <div class="bg-white border p-2 rounded mt-2 small" style="min-height:80px; display:flex; align-items:center; justify-content:center;">
+                    <span class="badge bg-primary">lg</span> 3‑col layout
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="border rounded p-3 bg-light">
+                  <i class="fas fa-tablet-alt fa-2x mb-2" style="color:#6c4cff;"></i>
+                  <div class="fw-semibold">Tablet</div>
+                  <div class="bg-white border p-2 rounded mt-2 small" style="min-height:80px; display:flex; align-items:center; justify-content:center;">
+                    <span class="badge bg-info">md</span> 2‑col stack
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="border rounded p-3 bg-light">
+                  <i class="fas fa-mobile-alt fa-2x mb-2" style="color:#6c4cff;"></i>
+                  <div class="fw-semibold">Mobile</div>
+                  <div class="bg-white border p-2 rounded mt-2 small" style="min-height:80px; display:flex; align-items:center; justify-content:center;">
+                    <span class="badge bg-success">sm</span> single col
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Working Example – responsive portfolio homepage using Bootstrap -->
+      <div class="col-12">
+        <div class="card shadow-sm border-0">
+          <div class="card-body">
+            <h5 class="card-title"><i class="fas fa-briefcase" style="color:#6c4cff;"></i> Working Example</h5>
+            <p class="card-text">A responsive portfolio homepage built with Bootstrap (grid, navbar, cards).</p>
+            <!-- live embedded demo using Bootstrap classes -->
+            <div class="border rounded p-3 bg-white">
+              <nav class="navbar navbar-expand-sm navbar-dark bg-dark rounded-3 px-3 mb-3">
+                <span class="navbar-brand">MyPortfolio</span>
+                <div class="collapse navbar-collapse">
+                  <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Projects</a></li>
+                  </ul>
+                </div>
+              </nav>
+              <div class="row g-3">
+                <div class="col-md-4 col-sm-6">
+                  <div class="card h-100">
+                    <div class="card-body">
+                      <h6 class="card-title">Project A</h6>
+                      <p class="card-text small">Bootstrap grid &amp; cards.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                  <div class="card h-100">
+                    <div class="card-body">
+                      <h6 class="card-title">Project B</h6>
+                      <p class="card-text small">Responsive navbar &amp; forms.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                  <div class="card h-100">
+                    <div class="card-body">
+                      <h6 class="card-title">Project C</h6>
+                      <p class="card-text small">Mobile‑first components.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="mt-3 text-muted small"><i class="fas fa-arrow-right me-1"></i> Resize window to see responsive behaviour.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- What It Demonstrates -->
+      <div class="col-12">
+        <div class="card shadow-sm border-0">
+          <div class="card-body">
+            <h5 class="card-title"><i class="fas fa-lightbulb" style="color:#6c4cff;"></i> What It Demonstrates</h5>
+            <p class="card-text">Bootstrap simplifies responsive design by providing a 12‑column grid, 
+            utility classes, and ready‑to‑use components. This page shows:</p>
+            <ul>
+              <li><i class="fas fa-check text-primary me-1"></i> <strong>Grid system</strong> – columns adapt to screen size</li>
+              <li><i class="fas fa-check text-primary me-1"></i> <strong>Components</strong> – navbar, buttons, cards, forms</li>
+              <li><i class="fas fa-check text-primary me-1"></i> <strong>Responsive utilities</strong> – <code>.col-md-*</code>, <code>.d-none</code>, etc.</li>
+              <li><i class="fas fa-check text-primary me-1"></i> <strong>Mobile‑first</strong> – styles apply to small screens first</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end row -->
+  </main>
+
+  <!-- ===== FOOTER (exactly same as index.html) ===== -->
+  <footer class="footer">
+    <i class="fas fa-code"></i>
+    <span>Anurodh</span> · Full Stack ePortfolio 
+    <i class="fas fa-circle" style="font-size: 0.3rem; opacity:0.4; margin:0 4px;"></i>
+    CET138
+  </footer>
+
+  <!-- Bootstrap 5 JS (optional for toggles etc) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- tiny extra script (matches index) -->
+  <script>
+    (function() {
+      console.log('👋 Anurodh · Bootstrap page');
+    })();
+  </script>
+</body>
+</html>

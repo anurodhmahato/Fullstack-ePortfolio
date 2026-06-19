@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anurodh · Full Stack ePortfolio</title>
+  <!-- Google Font (clean sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 (free icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* ---------- reset & base ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #faf9fc;
+      color: #1e1a2b;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ---------- header ---------- */
+    .header {
+      background: #ffffff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+      padding: 1rem 2rem;
+      border-bottom: 1px solid #edeaf1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .logo-icon {
+      background: #6c4cff;
+      color: white;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      font-weight: 600;
+      box-shadow: 0 4px 8px rgba(108, 76, 255, 0.2);
+    }
+
+    .logo-text {
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: -0.3px;
+      color: #1e1a2b;
+    }
+    .logo-text span {
+      color: #6c4cff;
+    }
+
+    /* navigation */
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem 1.2rem;
+      list-style: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+
+    .nav-links li a {
+      text-decoration: none;
+      color: #2e2a3b;
+      padding: 0.4rem 0.1rem;
+      border-bottom: 2px solid transparent;
+      transition: 0.15s;
+      display: inline-block;
+    }
+
+    .nav-links li a:hover {
+      border-bottom-color: #6c4cff;
+      color: #1e1a2b;
+    }
+
+    .nav-links li a i {
+      margin-right: 4px;
+      font-size: 0.8rem;
+      opacity: 0.7;
+    }
+
+    /* ---------- main section (middle) ---------- */
+    .main-section {
+      flex: 1;
+      max-width: 1100px;
+      margin: 3rem auto 2rem;
+      padding: 0 2rem;
+      width: 100%;
+    }
+
+    .hero-card {
+      background: #ffffff;
+      border-radius: 32px;
+      padding: 3rem 3.5rem;
+      box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.08);
+      border: 1px solid #f0ecf5;
+      transition: 0.2s;
+    }
+
+    .greeting {
+      font-size: 2.8rem;
+      font-weight: 600;
+      letter-spacing: -0.5px;
+      line-height: 1.2;
+      color: #1e1a2b;
+      margin-bottom: 0.75rem;
+    }
+
+    .greeting i {
+      color: #6c4cff;
+      font-size: 2.6rem;
+      margin-right: 8px;
+    }
+
+    .greeting span {
+      background: linear-gradient(145deg, #6c4cff, #a27aff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .subhead {
+      font-size: 1.3rem;
+      font-weight: 500;
+      color: #3e3a4b;
+      margin-bottom: 1.8rem;
+      border-left: 4px solid #6c4cff;
+      padding-left: 1rem;
+    }
+
+    .description {
+      font-size: 1.05rem;
+      line-height: 1.7;
+      color: #2e2a3b;
+      max-width: 780px;
+      background: #f8f6fd;
+      padding: 1.5rem 2rem;
+      border-radius: 20px;
+      margin-top: 0.5rem;
+    }
+
+    .description i {
+      color: #6c4cff;
+      margin-right: 6px;
+    }
+
+    .tech-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem 1.4rem;
+      margin-top: 2rem;
+      padding-top: 1.8rem;
+      border-top: 1px solid #eae6f0;
+    }
+
+    .tech-tags span {
+      background: #f0ecf7;
+      padding: 0.4rem 1.2rem;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #2e2a3b;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tech-tags span i {
+      color: #6c4cff;
+      font-size: 0.9rem;
+    }
+
+    /* ---------- footer ---------- */
+    .footer {
+      background: #ffffff;
+      border-top: 1px solid #edeaf1;
+      padding: 1.2rem 2rem;
+      text-align: center;
+      font-size: 0.95rem;
+      color: #4b465a;
+      margin-top: 1.5rem;
+      letter-spacing: 0.2px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .footer i {
+      color: #6c4cff;
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+
+    .footer span {
+      font-weight: 500;
+      color: #1e1a2b;
+    }
+
+    /* ---------- responsive ---------- */
+    @media (max-width: 700px) {
+      .header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.8rem;
+        padding: 1rem 1.5rem;
+      }
+
+      .logo-area {
+        justify-content: center;
+      }
+
+      .nav-links {
+        justify-content: center;
+        gap: 0.3rem 1rem;
+        font-size: 0.9rem;
+      }
+
+      .hero-card {
+        padding: 2rem 1.5rem;
+      }
+
+      .greeting {
+        font-size: 2.2rem;
+      }
+
+      .subhead {
+        font-size: 1.1rem;
+      }
+
+      .description {
+        padding: 1.2rem 1.2rem;
+        font-size: 0.98rem;
+      }
+
+      .tech-tags {
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .greeting {
+        font-size: 1.8rem;
+      }
+      .greeting i {
+        font-size: 2rem;
+      }
+      .nav-links {
+        gap: 0.2rem 0.8rem;
+        font-size: 0.82rem;
+        flex-wrap: wrap;
+      }
+      .hero-card {
+        padding: 1.5rem 1rem;
+      }
+      .description {
+        padding: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="header">
+    <div class="logo-area">
+      <div class="logo-icon"><i class="fas fa-code"></i></div>
+      <div class="logo-text">Anurodh<span>.</span></div>
+    </div>
+
+    <ul class="nav-links">
+      <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+      <li><a href="fullstack.html"><i class="fas fa-layer-group"></i> Fullstack</a></li>
+      <li><a href="html.html"><i class="fab fa-html5"></i> HTML</a></li>
+      <li><a href="css.html"><i class="fab fa-css3-alt"></i> CSS</a></li>
+      <li><a href="javascript.html"><i class="fab fa-js"></i> JavaScript</a></li>
+      <li><a href="bootstrap.html"><i class="fab fa-bootstrap"></i> Bootstrap</a></li>
+    </ul>
+  </header>
+
+  <!-- ===== MIDDLE SECTION ===== -->
+  <main class="main-section">
+    <div class="hero-card">
+      <div class="greeting">
+        <i class="fas fa-hand-peace"></i> Hi I'm <span>Anurodh</span>
+      </div>
+      <div class="subhead">
+        <i class="fas fa-arrow-right" style="color:#6c4cff; margin-right: 6px;"></i> 
+        Welcome to my Full Stack Development ePortfolio
+      </div>
+
+      <div class="description">
+        <i class="fas fa-quote-left" style="opacity:0.5;"></i> 
+        This portfolio demonstrates my understanding of 
+        <strong>Full Stack Development</strong>, 
+        <strong>HTML</strong>, <strong>CSS</strong>, 
+        <strong>Bootstrap Framework</strong>, and 
+        <strong>JavaScript</strong>. 
+        Throughout this portfolio, I have included explanations 
+        and practical examples to showcase the skills I have 
+        developed during the <strong>CET138</strong> module.
+        <i class="fas fa-quote-right" style="opacity:0.5;"></i>
+      </div>
+
+      <!-- small tech badges (optional visual) -->
+      <div class="tech-tags">
+        <span><i class="fas fa-server"></i> Full Stack</span>
+        <span><i class="fab fa-html5"></i> HTML5</span>
+        <span><i class="fab fa-css3-alt"></i> CSS3</span>
+        <span><i class="fab fa-js"></i> JavaScript</span>
+        <span><i class="fab fa-bootstrap"></i> Bootstrap 5</span>
+        <span><i class="fas fa-graduation-cap"></i> CET138</span>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <i class="fas fa-code"></i>
+    <span>Anurodh</span> · Full Stack ePortfolio 
+    <i class="fas fa-circle" style="font-size: 0.3rem; opacity:0.4; margin:0 4px;"></i>
+    CET138
+  </footer>
+
+  <!-- tiny JS (optional – keeps the page alive, but no extra logic needed) -->
+  <script>
+    (function() {
+      // just a light console greeting – no extra links, exactly as required.
+      console.log('👋 Anurodh · Full Stack ePortfolio');
+      // subtle hover effect on nav items (already done via CSS)
+      // everything is static, clean, and matches the brief.
+    })();
+  </script>
+
+</body>
+</html>

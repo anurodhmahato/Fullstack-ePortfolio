@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anurodh · HTML eportfolio</title>
+  <!-- Google Font (clean sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 (free icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- html.css (dedicated styles for HTML page, reuses header/footer) -->
+  <link rel="stylesheet" href="html.css">
+  <!-- same base styles from index – header/footer identical, plus extra HTML content styles -->
+  <style>
+    /* ---------- reset & base (same as index) ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #faf9fc;
+      color: #1e1a2b;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ---------- header (identical) ---------- */
+    .header {
+      background: #ffffff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+      padding: 1rem 2rem;
+      border-bottom: 1px solid #edeaf1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .logo-icon {
+      background: #6c4cff;
+      color: white;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      font-weight: 600;
+      box-shadow: 0 4px 8px rgba(108, 76, 255, 0.2);
+    }
+
+    .logo-text {
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: -0.3px;
+      color: #1e1a2b;
+    }
+    .logo-text span {
+      color: #6c4cff;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem 1.2rem;
+      list-style: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+
+    .nav-links li a {
+      text-decoration: none;
+      color: #2e2a3b;
+      padding: 0.4rem 0.1rem;
+      border-bottom: 2px solid transparent;
+      transition: 0.15s;
+      display: inline-block;
+    }
+
+    .nav-links li a:hover {
+      border-bottom-color: #6c4cff;
+      color: #1e1a2b;
+    }
+
+    .nav-links li a i {
+      margin-right: 4px;
+      font-size: 0.8rem;
+      opacity: 0.7;
+    }
+
+    /* ---------- footer (identical) ---------- */
+    .footer {
+      background: #ffffff;
+      border-top: 1px solid #edeaf1;
+      padding: 1.2rem 2rem;
+      text-align: center;
+      font-size: 0.95rem;
+      color: #4b465a;
+      margin-top: 1.5rem;
+      letter-spacing: 0.2px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .footer i {
+      color: #6c4cff;
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+
+    .footer span {
+      font-weight: 500;
+      color: #1e1a2b;
+    }
+
+    /* ---------- responsive (same as index) ---------- */
+    @media (max-width: 700px) {
+      .header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.8rem;
+        padding: 1rem 1.5rem;
+      }
+      .logo-area {
+        justify-content: center;
+      }
+      .nav-links {
+        justify-content: center;
+        gap: 0.3rem 1rem;
+        font-size: 0.9rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .nav-links {
+        gap: 0.2rem 0.8rem;
+        font-size: 0.82rem;
+        flex-wrap: wrap;
+      }
+    }
+
+    /* ---------- html-specific content styles (what you asked for) ---------- */
+    .main-section {
+      flex: 1;
+      max-width: 1100px;
+      margin: 3rem auto 2rem;
+      padding: 0 2rem;
+      width: 100%;
+    }
+
+    .content-card {
+      background: #ffffff;
+      border-radius: 32px;
+      padding: 2.8rem 3rem;
+      box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.08);
+      border: 1px solid #f0ecf5;
+      margin-bottom: 2.5rem;
+    }
+
+    .content-card h2 {
+      font-size: 2rem;
+      font-weight: 600;
+      letter-spacing: -0.3px;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      color: #1e1a2b;
+    }
+
+    .content-card h2 i {
+      color: #6c4cff;
+      font-size: 1.8rem;
+    }
+
+    .content-card h3 {
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin: 1.8rem 0 0.8rem 0;
+      color: #1e1a2b;
+    }
+
+    .content-card h4 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin: 1.4rem 0 0.5rem 0;
+      color: #2e2a3b;
+    }
+
+    .content-card p {
+      font-size: 1.05rem;
+      line-height: 1.7;
+      color: #2e2a3b;
+      margin-bottom: 0.8rem;
+    }
+
+    .content-card ul, .content-card ol {
+      padding-left: 1.8rem;
+      margin: 0.6rem 0 1.2rem 0;
+      font-size: 1rem;
+      line-height: 1.7;
+      color: #2e2a3b;
+    }
+
+    .content-card li {
+      margin-bottom: 0.2rem;
+    }
+
+    .code-block {
+      background: #f4f1fa;
+      padding: 1.2rem 1.8rem;
+      border-radius: 20px;
+      font-family: 'Inter', monospace;
+      font-size: 0.95rem;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      border-left: 6px solid #6c4cff;
+      margin: 1.2rem 0 1.8rem 0;
+      color: #1e1a2b;
+    }
+
+    .code-block code {
+      background: transparent;
+      font-family: 'Inter', monospace;
+    }
+
+    .example-box {
+      background: #f8f6fd;
+      padding: 1.8rem 2rem;
+      border-radius: 24px;
+      border: 1px solid #edeaf1;
+      margin: 1.8rem 0 1rem 0;
+    }
+
+    .example-box h5 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.6rem;
+      color: #1e1a2b;
+    }
+
+    .example-box .student-profile {
+      background: white;
+      padding: 1.8rem 2rem;
+      border-radius: 24px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+    }
+
+    .student-profile h1 {
+      font-size: 2.2rem;
+      font-weight: 600;
+      letter-spacing: -0.3px;
+      color: #1e1a2b;
+    }
+
+    .student-profile h2 {
+      font-size: 1.4rem;
+      font-weight: 500;
+      color: #3e3a4b;
+      margin-top: 0.2rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .student-profile p {
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    .student-profile ul {
+      padding-left: 1.5rem;
+    }
+
+    .student-profile img {
+      max-width: 100%;
+      border-radius: 16px;
+      margin: 0.8rem 0 1.2rem 0;
+      border: 1px solid #edeaf1;
+    }
+
+    .student-profile form {
+      background: #f8f6fd;
+      padding: 1.4rem 1.8rem;
+      border-radius: 20px;
+      margin-top: 1.2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.8rem 1.2rem;
+    }
+
+    .student-profile form input {
+      padding: 0.6rem 1.2rem;
+      border: 1px solid #d6cee3;
+      border-radius: 40px;
+      font-size: 0.95rem;
+      flex: 1 1 180px;
+      background: white;
+    }
+
+    .student-profile form button {
+      background: #6c4cff;
+      border: none;
+      color: white;
+      padding: 0.6rem 1.8rem;
+      border-radius: 40px;
+      font-weight: 500;
+      font-size: 0.95rem;
+      cursor: default;
+      transition: 0.15s;
+      box-shadow: 0 4px 8px rgba(108, 76, 255, 0.2);
+    }
+
+    .student-profile form button i {
+      margin-right: 6px;
+    }
+
+    .badge-light {
+      background: #edeaf1;
+      padding: 0.2rem 0.8rem;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #2e2a3b;
+    }
+
+    @media (max-width: 700px) {
+      .content-card {
+        padding: 2rem 1.5rem;
+      }
+      .content-card h2 {
+        font-size: 1.7rem;
+      }
+      .example-box {
+        padding: 1.2rem 1rem;
+      }
+      .student-profile {
+        padding: 1.2rem 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== HEADER (identical) ===== -->
+  <header class="header">
+    <div class="logo-area">
+      <div class="logo-icon"><i class="fas fa-code"></i></div>
+      <div class="logo-text">Anurodh<span>.</span></div>
+    </div>
+
+    <ul class="nav-links">
+      <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+      <li><a href="fullstack.html"><i class="fas fa-layer-group"></i> Fullstack</a></li>
+      <li><a href="html.html"><i class="fab fa-html5"></i> HTML</a></li>
+      <li><a href="css.html"><i class="fab fa-css3-alt"></i> CSS</a></li>
+      <li><a href="javascript.html"><i class="fab fa-js"></i> JavaScript</a></li>
+      <li><a href="bootstrap.html"><i class="fab fa-bootstrap"></i> Bootstrap</a></li>
+    </ul>
+  </header>
+
+  <!-- ===== MAIN CONTENT: HTML SECTION ===== -->
+  <main class="main-section">
+
+    <!-- SECTION 2: HTML INTRODUCTION -->
+    <div class="content-card">
+      <h2><i class="fab fa-html5"></i> HTML: HyperText Markup Language</h2>
+      <p><strong>HTML</strong> (HyperText Markup Language) is the standard markup language used to structure web pages. It defines the content and layout of a webpage using elements and tags.</p>
+    </div>
+
+    <!-- BASIC HTML STRUCTURE -->
+    <div class="content-card">
+      <h2><i class="fas fa-code"></i> Basic HTML Structure</h2>
+      <p>Every HTML document follows a basic skeleton. Here is the minimal structure:</p>
+      <div class="code-block">
+        <code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+  &lt;head&gt;
+    &lt;title&gt;My Website&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;Hello World&lt;/h1&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code>
+      </div>
+      <p><span class="badge-light"><i class="fas fa-tag"></i> DOCTYPE</span> declares the document type. <span class="badge-light"><i class="fas fa-tag"></i> html</span> is the root element. <span class="badge-light"><i class="fas fa-tag"></i> head</span> contains meta-information, and <span class="badge-light"><i class="fas fa-tag"></i> body</span> holds the visible content.</p>
+    </div>
+
+    <!-- IMPORTANT HTML ELEMENTS -->
+    <div class="content-card">
+      <h2><i class="fas fa-list-ul"></i> Important HTML Elements</h2>
+
+      <h3>Headings</h3>
+      <div class="code-block"><code>&lt;h1&gt;Heading 1&lt;/h1&gt; &lt;h2&gt;Heading 2&lt;/h2&gt; &lt;h3&gt;Heading 3&lt;/h3&gt;</code></div>
+
+      <h3>Paragraphs</h3>
+      <div class="code-block"><code>&lt;p&gt;This is a paragraph.&lt;/p&gt;</code></div>
+
+      <h3>Lists</h3>
+      <div class="code-block"><code>&lt;ul&gt;
+  &lt;li&gt;HTML&lt;/li&gt;
+  &lt;li&gt;CSS&lt;/li&gt;
+&lt;/ul&gt;</code></div>
+
+      <h3>Links</h3>
+      <div class="code-block"><code>&lt;a href="#"&gt;Visit Website&lt;/a&gt;</code></div>
+
+      <h3>Images</h3>
+      <div class="code-block"><code>&lt;img src="image.jpg" alt="Sample Image"&gt;</code></div>
+
+      <h3>Forms</h3>
+      <div class="code-block"><code>&lt;form&gt;
+  &lt;input type="text"&gt;
+  &lt;button&gt;Submit&lt;/button&gt;
+&lt;/form&gt;</code></div>
+    </div>
+
+    <!-- WORKING EXAMPLE: STUDENT PROFILE PAGE -->
+    <div class="content-card">
+      <h2><i class="fas fa-user-graduate"></i> Working Example: Student Profile</h2>
+      <p>Below is a complete <strong>student profile page</strong> built with HTML. It includes headings, paragraphs, lists, images, and a form – demonstrating how HTML structures content.</p>
+
+      <div class="example-box">
+        <div class="student-profile">
+          <h1>📘 Anurodh · Student Profile</h1>
+          <h2>Full Stack Development · CET138</h2>
+
+          <img src="https://via.placeholder.com/800x200/6c4cff/ffffff?text=Student+Banner+Image" alt="Student banner image" style="width:100%; max-height:160px; object-fit:cover;">
+
+          <p><strong>About Me:</strong> I am a passionate learner diving into Full Stack Development. This profile shows how HTML structures content with headings, paragraphs, lists, and more.</p>
+
+          <h3>📚 Courses</h3>
+          <ul>
+            <li>HTML &amp; CSS Fundamentals</li>
+            <li>JavaScript &amp; DOM Manipulation</li>
+            <li>Bootstrap Framework</li>
+            <li>Full Stack Development (CET138)</li>
+          </ul>
+
+          <h3>🎯 Skills &amp; Interests</h3>
+          <ul>
+            <li>Frontend: HTML, CSS, JavaScript, Bootstrap</li>
+            <li>Backend: Node.js, Express (learning)</li>
+            <li>Database: MongoDB, SQL</li>
+          </ul>
+
+          <!-- Image (second example) -->
+          <img src="https://via.placeholder.com/600x120/edeaf1/2e2a3b?text=HTML+structure+in+action" alt="HTML structure illustration" style="width:100%; max-height:120px; object-fit:cover; border-radius:16px;">
+
+          <!-- Form -->
+          <h3>📬 Contact / Feedback Form</h3>
+          <form>
+            <input type="text" placeholder="Your name" value="Anurodh">
+            <input type="email" placeholder="Your email" value="anurodh@example.com">
+            <button type="button"><i class="fas fa-paper-plane"></i> Submit</button>
+          </form>
+          <p style="margin-top:0.4rem; font-size:0.9rem; color:#4b465a;"><i class="fas fa-info-circle"></i> This form uses HTML <code>&lt;input&gt;</code> and <code>&lt;button&gt;</code> elements.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- WHAT IT DEMONSTRATES -->
+    <div class="content-card">
+      <h2><i class="fas fa-lightbulb"></i> What It Demonstrates</h2>
+      <p>This page illustrates how HTML structures content:</p>
+      <ul>
+        <li><strong>Headings</strong> (&lt;h1&gt;–&lt;h6&gt;) define hierarchical titles.</li>
+        <li><strong>Paragraphs</strong> (&lt;p&gt;) group text into blocks.</li>
+        <li><strong>Lists</strong> (&lt;ul&gt;, &lt;ol&gt;, &lt;li&gt;) organize items.</li>
+        <li><strong>Images</strong> (&lt;img&gt;) embed visuals with <code>src</code> and <code>alt</code>.</li>
+        <li><strong>Forms</strong> (&lt;form&gt;, &lt;input&gt;, &lt;button&gt;) collect user input.</li>
+        <li><strong>Links</strong> (&lt;a&gt;) connect pages and resources.</li>
+      </ul>
+      <p>All these elements work together to create a semantic, accessible, and structured document – the foundation of every web page.</p>
+    </div>
+
+  </main>
+
+  <!-- ===== FOOTER (identical) ===== -->
+  <footer class="footer">
+    <i class="fas fa-code"></i>
+    <span>Anurodh</span> · Full Stack ePortfolio 
+    <i class="fas fa-circle" style="font-size: 0.3rem; opacity:0.4; margin:0 4px;"></i>
+    CET138 · HTML
+  </footer>
+
+  <!-- tiny JS (optional – keeps the page alive) -->
+  <script>
+    (function() {
+      console.log('👋 Anurodh · HTML ePortfolio (section 2)');
+    })();
+  </script>
+
+</body>
+</html>
